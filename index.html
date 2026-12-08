@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b3d5c">
+<title>Davy's Apps</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0a1620);--ink:light-dark(#0f1f2c,#e8f0f5);--mut:light-dark(#5a6b78,#9fb2c0);--card:light-dark(#eef4f8,#12222f)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif}
+header{background:#0b3d5c;color:#fff;padding:calc(36px + env(safe-area-inset-top)) 20px 28px}
+h1{font:800 clamp(32px,7vw,44px)/1.05 Archivo,system-ui,sans-serif;margin:0}
+header p{margin:8px 0 0;color:#bcd3e3}
+main{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px;padding:20px;max-width:900px}
+a.app{display:block;text-decoration:none;color:inherit;background:var(--card);border-radius:22px;padding:16px;min-height:44px}
+a.app img{width:72px;height:72px;border-radius:18px;display:block;margin-bottom:12px}
+a.app b{display:block;font-size:17px}
+a.app span{font-size:13px;color:var(--mut)}
+.soon{opacity:.45;pointer-events:none}
+.soon i{display:grid;place-items:center;width:72px;height:72px;border-radius:18px;background:var(--mut);color:var(--bg);font-style:normal;font-size:32px;margin-bottom:12px}
+</style>
+</head>
+<body>
+<header><h1>Davy's apps</h1><p>Open one, then Share → Add to Home Screen to give it its own icon.</p></header>
+<main>
+  <a class="app" href="exercises/"><img src="exercises/icon-180.png" alt=""><b>Exercises</b><span>Workout A &amp; B guide</span></a>
+  <a class="app soon"><i>+</i><b>Next app</b><span>Coming later</span></a>
+</main>
+</body>
+</html>

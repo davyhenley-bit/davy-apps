@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Exercises">
+<meta name="theme-color" content="#0b3d5c">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<title>Exercise Guide</title>
+<meta name="claude:search" content="A visual, step-by-step guide to two short exercise routines: a core and stability workout and a glute and hip stability workout. Each exercise is a tappable card that opens simple stick-figure illustrations of every stage, with form cues, common mistakes and a link to a demo video. Works like a phone fitness app with a done-today tick.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE calm, practical coach; IDEA a physio's exercise card turned into a phone app
+   PICTURE stick-figure frames for every stage, coral band and movement arrows
+   COLOUR deep ocean blue field, white cards, coral accent; night = same at depth
+   TYPE Archivo 800 titles, Inter body; LAYOUT header band, tabbed card list, full-screen detail sheet */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a1620);--ink:light-dark(#0f1f2c,#e8f0f5);--mut:light-dark(#5a6b78,#9fb2c0);--sea:light-dark(#0b3d5c,#0d2f47);--card:light-dark(#ffffff,#12222f);--tile:light-dark(#eef4f8,#183041);--line:light-dark(#dbe5ec,#22394b);--fig:light-dark(#0f1f2c,#e8f0f5);--acc:#ff6b4a;--mat:light-dark(#c9d8e3,#2c4659)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;font-weight:800;line-height:1.05;margin:0;text-wrap:balance}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><marker id="ah" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#ff6b4a"/></marker></defs></svg>
+
+<style>
+.top{background:var(--sea);color:#fff;padding:calc(clamp(24px,4vw,48px) + env(safe-area-inset-top)) max(5vw,16px,env(safe-area-inset-left)) 0}
+.top h1{font-size:clamp(32px,6vw,48px)}
+.top p{margin:8px 0 22px;color:#bcd3e3;max-width:60ch}
+.tabs{display:flex;gap:6px;max-width:1240px}
+.tabs button{flex:1;min-height:52px;border:0;border-radius:14px 14px 0 0;background:#ffffff22;color:#fff;padding:10px 14px;text-align:left;font-weight:600;line-height:1.2}
+.tabs button span{display:block;font-weight:400;font-size:13px;opacity:.8}
+.tabs button[aria-selected=true]{background:var(--bg);color:var(--ink)}
+</style>
+<header class="top">
+  <h1>Your exercise guide</h1>
+  <p>Plan dated 07.12.26. Tap any exercise to see it stage by stage.</p>
+  <div class="tabs" role="tablist">
+    <button role="tab" id="tA" aria-selected="true">Workout A<span>Core &amp; stability · 5</span></button>
+    <button role="tab" id="tB" aria-selected="false">Workout B<span>Glutes &amp; hips · 3</span></button>
+  </div>
+</header>
+
+<style>
+.list{padding:20px max(5vw,16px) 40px;max-width:1240px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:14px}
+.card{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:10px;text-align:left;width:100%;transition:transform .15s}
+.card:active{transform:scale(.98)}
+.thumb{background:var(--tile);border-radius:12px;aspect-ratio:200/118}
+.thumb svg{display:block;width:100%;height:100%}
+.card h3{font-size:18px}
+.chip{display:inline-block;margin-top:6px;font-size:13px;color:var(--mut)}
+.done{margin-top:6px;font-size:13px;color:var(--acc);font-weight:600;display:none}
+.card.isdone .done{display:block}
+.prog{padding:0 max(5vw,16px);max-width:1240px;margin-top:18px;color:var(--mut);font-size:14px}
+</style>
+<p class="prog" id="prog"></p>
+<main class="list" id="list"></main>
+
+<style>
+.sheet{position:fixed;inset:0;background:var(--bg);overflow-y:auto;z-index:5;display:none}
+.sheet.on{display:block}
+.bar{position:sticky;top:0;background:var(--sea);color:#fff;display:flex;align-items:center;gap:10px;padding:calc(8px + env(safe-area-inset-top)) max(4vw,10px) 8px;z-index:2}
+.bar button{min-width:44px;min-height:44px;border:0;background:#ffffff22;border-radius:12px;font-size:20px;color:#fff}
+.bar h2{font-size:clamp(18px,4vw,24px);flex:1}
+.in{max-width:760px;margin:0 auto;padding:16px max(4vw,14px) calc(48px + env(safe-area-inset-bottom))}
+.stages{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;scrollbar-width:none}
+.stages::-webkit-scrollbar{display:none}
+.stage{flex:0 0 100%;scroll-snap-align:center;background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.stage .pic{background:var(--tile);aspect-ratio:200/118}
+.stage .pic svg{width:100%;height:100%;display:block}
+.stage .tx{padding:14px 16px 18px}
+.num{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--mut);font-weight:600}
+.num b{background:var(--acc);color:#fff;border-radius:99px;width:26px;height:26px;display:inline-grid;place-items:center}
+.stage h3{font-size:22px;margin:8px 0 6px}
+.stage p{margin:0}
+.nav{display:flex;align-items:center;justify-content:space-between;margin:12px 0 22px}
+.nav button{min-width:96px;min-height:44px;border:1px solid var(--line);background:var(--card);border-radius:12px;font-weight:600}
+.nav button:disabled{opacity:.35}
+.dots{display:flex;gap:6px}.dots i{width:9px;height:9px;border-radius:9px;background:var(--line)}.dots i.on{background:var(--acc);width:22px}
+.box{border-radius:16px;padding:14px 16px;margin-bottom:12px;background:var(--tile)}
+.box h4{margin:0 0 6px;font-size:15px}
+.box ul{margin:0;padding-left:20px}
+.vid{display:flex;align-items:center;gap:12px;min-height:56px;padding:12px 16px;border-radius:16px;background:var(--sea);color:#fff;text-decoration:none;font-weight:600;margin-bottom:12px}
+.vid span{font-weight:400;font-size:13px;opacity:.8;display:block}
+.vid .play{flex:none;width:36px;height:36px;border-radius:99px;background:var(--acc);display:grid;place-items:center}
+.tick{width:100%;min-height:52px;border-radius:16px;border:2px solid var(--acc);background:transparent;font-weight:600;color:var(--acc)}
+.tick[aria-pressed=true]{background:var(--acc);color:#fff}
+.note{font-size:13px;color:var(--mut);margin-top:18px}
+svg .mat{fill:var(--mat)}svg .post{fill:var(--mut)}
+svg .near path,svg .far path{stroke:var(--fig);stroke-width:5;fill:none;stroke-linecap:round;stroke-linejoin:round}
+svg .near .torso{stroke-width:9}svg .far{opacity:.35}
+svg circle.hd,svg .bt{fill:var(--fig)}
+svg .band{stroke:var(--acc);stroke-width:2.2;fill:none;stroke-dasharray:4 2}
+svg .arr{stroke:var(--acc);stroke-width:2.6;fill:none;marker-end:url(#ah)}
+svg .hl{stroke:var(--acc);stroke-width:6;opacity:.45;stroke-linecap:round}
+svg text{font:600 8px Inter,sans-serif;fill:var(--mut)}
+</style>
+<section class="sheet" id="sheet" aria-modal="true" role="dialog">
+  <div class="bar"><button id="back" aria-label="Back to list">←</button><h2 id="sTitle"></h2></div>
+  <div class="in">
+    <div class="stages" id="stages"></div>
+    <div class="nav"><button id="prev">← Prev</button><div class="dots" id="dots"></div><button id="next">Next →</button></div>
+    <div class="box"><h4>Form cue from your plan</h4><p id="cue" style="margin:0"></p></div>
+    <div class="box"><h4>Watch out for</h4><ul id="warn"></ul></div>
+    <a class="vid" id="vid" target="_blank" rel="noopener"><span class="play">▶</span><div>Watch the demo video<span id="vidName"></span></div></a>
+    <button class="tick" id="tick" aria-pressed="false">Mark done today</button>
+    <p class="note">The drawings are simplified guides to the movement. Your physio's instructions and the demo videos come first.</p>
+  </div>
+</section>
+
+<script>
+{
+const P=(o)=>o;
+const pTop=(a,lab)=>({nomat:1,raw:`<rect class="post" x="36" y="8" width="12" height="12" rx="2"/><text x="54" y="17">anchor (beside you)</text><path class="band" d="M44,18L158,60"/><g class="near"><path d="M108,40L158,58"/><path d="M108,80L158,62"/></g><ellipse class="bt" cx="106" cy="60" rx="10" ry="24"/><circle cx="110" cy="60" r="8" fill="var(--tile)"/><circle class="hd" cx="110" cy="60" r="6"/><path class="arr" d="${a}"/><text x="130" y="112">${lab}</text><text x="6" y="100">chest stays square</text><text x="6" y="112">seen from above</text>`});
+const pallofTop=pTop('M134,98L174,98','press straight out'),pallofBack=pTop('M174,98L134,98','back to chest');
+const X=[
+ {id:'a1',w:'A',n:'Pallof Press in Lunge Position',f:'Anti-rotation core',
+  cue:'Hold a split-squat/lunge stance with your core braced and press the band or cable straight out from your chest without letting your torso rotate.',
+  warn:['Torso twisting towards the anchor','Hips shifting or leaning sideways','Losing the brace as arms extend'],
+  v:['Lunge Position Pallof Press — Mercer Strength and Conditioning','http://www.youtube.com/watch?v=gGctlSdI8tw'],
+  s:[['Set up','Band anchored at chest height, off to one side. Step into a lunge stance, back knee low. Hands hold the band at your chest. Brace your core.',
+      P({h:[100,24],s:[100,38],p:[100,70],e1:[104,54],w1:[112,46],k1:[122,84],f1:[124,104],k2:[88,100],f2:[66,104],hl:[[96,52,96,66]],t:[[128,40,'hands at chest'],[46,60,'brace core']]})],
+     ['Press out','Press the band straight out from your chest. The band pulls you sideways — don’t let your chest turn.',pallofTop],
+     ['Bring it back','Pause with arms straight, then bring your hands back to your chest under control. Repeat, then swap sides.',
+      pallofBack]]},
+ {id:'a2',w:'A',n:'High Superman Arm Lift',f:'Back & glutes · feet narrower',
+  cue:'Lie face down with your feet together, glutes squeezed, and ribs tucked down; lift your chest and arms off the floor while keeping your neck neutral.',
+  warn:['Cranking your head up (look at the floor)','Ribs flaring and lower back doing all the work','Feet drifting apart'],
+  v:['Superman Arms Only — The Movement Era','http://www.youtube.com/watch?v=MWBhEq1v_JY'],
+  s:[['Lie face down','Feet together, arms reaching forward. Squeeze your glutes and tuck your ribs down.',
+      P({h:[36,96],s:[50,99],p:[110,99],e1:[32,101],w1:[14,101],k1:[145,101],f1:[180,101]})],
+     ['Lift','Lift your chest and arms off the floor. Keep your neck long — eyes stay on the floor.',
+      P({h:[38,84],s:[52,92],p:[110,100],e1:[36,84],w1:[18,78],k1:[145,101],f1:[180,101],ar:[[20,96,20,74],[60,104,60,86]],hl:[[100,94,118,94]],t:[[96,86,'glutes on']]})],
+     ['Lower','Lower slowly with control. Reset your glutes and ribs, then repeat.',
+      P({h:[36,96],s:[50,99],p:[110,99],e1:[32,101],w1:[14,101],k1:[145,101],f1:[180,101],ar:[[20,72,20,92]]})]]},
+ {id:'a3',w:'A',n:'Side Plank with Leg Lift',f:'Side core & hips',
+  cue:'Stack your elbow directly under your shoulder, keep your hips stacked and lifted in a straight line, and raise your top leg without letting your pelvis roll backward.',
+  warn:['Hips sagging towards the floor','Pelvis rolling backwards as the leg lifts','Elbow drifting away from under the shoulder'],
+  v:['Side Plank w/ Leg Raise — Horton Barbell','http://www.youtube.com/watch?v=DyEBBcz0EYI'],
+  s:[['Set up','Lie on your side. Elbow directly under your shoulder, legs straight and stacked.',
+      P({h:[34,72],s:[46,84],e2:[46,104],w2:[68,104],e1:[70,80],w1:[98,92],p:[105,100],k1:[135,102],f1:[165,104],k2:[135,103],f2:[165,104],hl:[[46,82,46,102]]})],
+     ['Lift your hips','Lift your hips so your body is one straight line, hips stacked.',
+      P({h:[34,72],s:[46,84],e2:[46,104],w2:[68,104],e1:[74,72],w1:[103,82],p:[105,90],k1:[135,96],f1:[165,104],k2:[135,97],f2:[165,104],ar:[[105,112,105,98]]})],
+     ['Raise the top leg','Raise your top leg without letting your pelvis roll back. Lower it with control and repeat.',
+      P({h:[34,72],s:[46,84],e2:[46,104],w2:[68,104],e1:[74,72],w1:[103,82],p:[105,90],k1:[135,82],f1:[165,74],k2:[135,97],f2:[165,104],ar:[[178,96,178,74]]})]]},
+ {id:'a4',w:'A',n:'Plank',f:'Whole-body core',
+  cue:'Set elbows under shoulders, gently push the floor away to spread your shoulder blades, tuck your pelvis slightly, and squeeze your quads and glutes.',
+  warn:['Hips sagging or piking up','Shoulders sinking between your shoulder blades','Holding your breath'],
+  v:['How To Plank — E3 Rehab','http://www.youtube.com/watch?v=A2b2EmIg0dA'],
+  s:[['Set up','On your knees and forearms, elbows directly under your shoulders.',
+      P({h:[34,74],s:[48,84],e1:[48,104],w1:[70,104],e2:[52,104],w2:[74,104],p:[100,92],k1:[128,104],f1:[156,96],hl:[[48,82,48,102]]})],
+     ['Lift into the plank','Tuck your pelvis slightly and lift your knees so you’re one straight line.',
+      P({h:[34,72],s:[48,84],e1:[48,104],w1:[70,104],e2:[52,104],w2:[74,104],p:[102,88],k1:[134,95],f1:[166,104],ar:[[128,112,128,100]]})],
+     ['Hold and squeeze','Push the floor away to spread your shoulder blades. Squeeze quads and glutes. Breathe steadily.',
+      P({h:[34,72],s:[48,84],e1:[48,104],w1:[70,104],e2:[52,104],w2:[74,104],p:[102,88],k1:[134,95],f1:[166,104],ar:[[48,74,48,58]],hl:[[94,86,112,90],[124,92,142,97]],t:[[54,60,'push floor away'],[100,76,'squeeze glutes + quads']]})]]},
+ {id:'a5',w:'A',n:'TA Leg Lowering',f:'Deep core (transverse abdominis)',
+  cue:'Brace your deep core to press your lower back flat into the floor, then slowly lower your legs only as far as you can without your lower back arching off the mat.',
+  warn:['Lower back lifting off the mat','Lowering further than you can control','Rushing the movement'],
+  v:['Leg Lowering — Daily Workout Builder','http://www.youtube.com/watch?v=83_Nk6tsT3M'],
+  s:[['Brace','Lie on your back, legs up. Brace your deep core and press your lower back flat into the floor.',
+      P({h:[28,96],s:[42,100],p:[100,100],e1:[64,103],w1:[86,103],k1:[100,72],f1:[100,44],hl:[[66,100,94,100]],t:[[60,90,'back flat']]})],
+     ['Lower slowly','Lower your legs slowly — only as far as your back stays flat on the mat.',
+      P({h:[28,96],s:[42,100],p:[100,100],e1:[64,103],w1:[86,103],k1:[124,86],f1:[148,72],k2:[100,72],f2:[100,44],ar:[[112,40,146,60]],hl:[[66,100,94,100]],t:[[60,90,'back flat']]})],
+     ['Bring them back','Bring your legs back up, keeping the brace the whole time. Repeat.',
+      P({h:[28,96],s:[42,100],p:[100,100],e1:[64,103],w1:[86,103],k1:[100,72],f1:[100,44],ar:[[146,64,112,44]]})]]},
+ {id:'b1',w:'B',n:'Single-Leg Bridge with Band',f:'Glutes & hip stability',
+  cue:'Place a mini-band just above your knees, maintain outward tension on the band, and drive through your planted heel to lift your hips evenly without arching your lower back.',
+  warn:['One hip dropping lower than the other','Arching the lower back at the top','Knees caving in — losing band tension'],
+  v:['Single Leg Glute Bridge With Resistance Band — Elite Performance Institute','http://www.youtube.com/watch?v=2D30eV3-QOo'],
+  s:[['Set up','On your back, feet flat. Mini-band just above your knees — push knees out against it.',
+      P({h:[28,96],s:[42,100],p:[92,100],e1:[62,103],w1:[82,103],k1:[118,74],f1:[136,104],k2:[122,74],f2:[140,104],ring:[116,78],t:[[124,66,'band']]})],
+     ['One leg up','Lift one leg off the floor. Keep that outward tension on the band.',
+      P({h:[28,96],s:[42,100],p:[92,100],e1:[62,103],w1:[82,103],k1:[118,74],f1:[136,104],k2:[120,82],f2:[148,64],ring:[116,78]})],
+     ['Drive up','Drive through your planted heel and lift your hips evenly — no back arch. Lower slowly and repeat.',
+      P({h:[28,96],s:[42,100],p:[98,80],e1:[62,103],w1:[82,103],k1:[124,70],f1:[136,104],k2:[128,69],f2:[158,58],ring:[122,74],ar:[[98,112,98,90]],hl:[[132,104,142,104]],t:[[146,100,'heel']]})]]},
+ {id:'b2',w:'B',n:'Single-Leg Glute Kickback with Band',f:'Glutes · “SL gluts with band”',
+  cue:'Loop the band above your knees (or around your ankles/feet) on all fours with a neutral spine, and press one heel back and up while keeping your hips square to the floor.',
+  warn:['Hip on the kicking side opening up','Lower back sagging or arching','Swinging the leg instead of pressing'],
+  v:['Quadruped Banded Glute Kickback — Dr. Brian Broussard, DPT','http://www.youtube.com/watch?v=7BTlrERzgKY'],
+  s:[['Set up','On all fours, band above your knees (or around ankles/feet). Spine neutral.',
+      P({h:[34,58],s:[50,66],p:[110,66],e1:[50,85],w1:[50,104],e2:[54,85],w2:[54,104],k1:[110,104],f1:[140,104],k2:[114,104],f2:[144,104],ring:[112,98]})],
+     ['Press heel back and up','Press one heel back and up. Keep your hips square to the floor.',
+      P({h:[34,58],s:[50,66],p:[110,66],e1:[50,85],w1:[50,104],e2:[54,85],w2:[54,104],k1:[142,62],f1:[172,52],k2:[114,104],f2:[144,104],band:[[114,98],[136,63]],ar:[[160,40,180,34]],t:[[80,56,'hips square']]})],
+     ['Return','Bring the knee back under your hip with control. Finish your reps, then swap legs.',
+      P({h:[34,58],s:[50,66],p:[110,66],e1:[50,85],w1:[50,104],e2:[54,85],w2:[54,104],k1:[110,104],f1:[140,104],k2:[114,104],f2:[144,104],ring:[112,98],ar:[[170,50,150,80]]})]]},
+ {id:'b3',w:'B',n:'Clam (Clamshell) with Band',f:'Side glutes',
+  cue:'Lie on your side with knees bent at roughly 45 degrees and the band just above your knees; keep your feet together and rotate your top knee upward without rolling your hips back.',
+  warn:['Hips rolling backwards','Feet separating','Rushing the lowering'],
+  v:['How to Do Clamshells with Resistance Bands — Openfit on BODi','http://www.youtube.com/watch?v=m_ZPapmqeNM'],
+  s:[['Set up','Lie on your side, knees bent about 45°, band just above your knees, feet together.',
+      P({h:[24,84],s:[42,92],p:[96,96],e2:[30,104],w2:[20,90],e1:[68,84],w1:[94,88],k2:[134,102],f2:[110,104],k1:[134,97],f1:[110,101],ring:[128,98]})],
+     ['Open','Rotate your top knee up. Feet stay together, hips stay stacked.',
+      P({h:[24,84],s:[42,92],p:[96,96],e2:[30,104],w2:[20,90],e1:[68,84],w1:[94,88],k2:[134,102],f2:[110,104],k1:[126,70],f1:[110,101],band:[[128,102],[122,74]],ar:[[148,96,142,70]],t:[[82,108,'feet together']]})],
+     ['Close slowly','Lower the knee slowly against the band. Repeat, then swap sides.',
+      P({h:[24,84],s:[42,92],p:[96,96],e2:[30,104],w2:[20,90],e1:[68,84],w1:[94,88],k2:[134,102],f2:[110,104],k1:[134,97],f1:[110,101],ring:[128,98],ar:[[146,72,150,94]]})]]}
+];
+const L=(a,b,c)=>`<path d="M${a}L${b}${c?'L'+c:''}"/>`;
+function draw(p,lab){
+ let o='';
+ if(!p.nomat)o+='<rect class="mat" x="6" y="105" width="188" height="5" rx="2.5"/>';
+ if(p.anchor)o+=`<rect class="post" x="${p.anchor[0]-4}" y="${p.anchor[1]-6}" width="8" height="${111-p.anchor[1]}" rx="2"/>`;
+ if(p.h){
+  o+='<g class="far">'+(p.e2?L(p.s,p.e2,p.w2):'')+(p.k2?L(p.p,p.k2,p.f2):'')+'</g>';
+  o+='<g class="near">'+L(p.h,p.s)+`<path class="torso" d="M${p.s}L${p.p}"/>`+(p.k1?L(p.p,p.k1,p.f1):'')+(p.e1?L(p.s,p.e1,p.w1):'')+'</g>';
+  o+=`<circle class="hd" cx="${p.h[0]}" cy="${p.h[1]}" r="7.5"/>`;
+ }
+ (p.hl||[]).forEach(a=>o+=`<path class="hl" d="M${a[0]},${a[1]}L${a[2]},${a[3]}"/>`);
+ if(p.band)o+=`<path class="band" d="M${p.band[0]}L${p.band[1]}"/>`;
+ if(p.ring)o+=`<ellipse class="band" cx="${p.ring[0]}" cy="${p.ring[1]}" rx="6" ry="8"/>`;
+ (p.ar||[]).forEach(a=>o+=`<path class="arr" d="M${a[0]},${a[1]}L${a[2]},${a[3]}"/>`);
+ (p.t||[]).forEach(t=>o+=`<text x="${t[0]}" y="${t[1]}">${t[2]}</text>`);
+ if(p.raw)o+=p.raw;
+ return `<svg viewBox="0 0 200 118" role="img" aria-label="${lab}">${o}</svg>`;
+}
+const $=id=>document.getElementById(id);
+const today=(()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()})();
+let done={};try{done=JSON.parse(localStorage.getItem('exdone')||'{}')}catch(e){}
+if(done.day!==today)done={day:today,ids:[]};
+const save=()=>{try{localStorage.setItem('exdone',JSON.stringify(done))}catch(e){}};
+let tab='A';
+function list(){
+ const items=X.filter(x=>x.w===tab);
+ $('list').innerHTML=items.map(x=>`<button class="card${done.ids.includes(x.id)?' isdone':''}" data-id="${x.id}"><div class="thumb">${draw(x.s[1][2],x.n)}</div><div><h3>${x.n}</h3><span class="chip">${x.f} · 3 stages</span><span class="done">✓ Done today</span></div></button>`).join('');
+ const n=items.filter(x=>done.ids.includes(x.id)).length;
+ $('prog').textContent=`Workout ${tab}: ${n} of ${items.length} done today`;
+ $('tA').setAttribute('aria-selected',tab==='A');$('tB').setAttribute('aria-selected',tab==='B');
+}
+let cur=null,idx=0;
+function open(x){
+ cur=x;idx=0;
+ $('sTitle').textContent=x.n;
+ $('stages').innerHTML=x.s.map((s,i)=>`<article class="stage"><div class="pic">${draw(s[2],s[0])}</div><div class="tx"><span class="num"><b>${i+1}</b>of ${x.s.length}</span><h3>${s[0]}</h3><p>${s[1]}</p></div></article>`).join('');
+ $('dots').innerHTML=x.s.map(()=>'<i></i>').join('');
+ $('cue').textContent=x.cue;
+ $('warn').innerHTML=x.warn.map(w=>`<li>${w}</li>`).join('');
+ $('vid').href=x.v[1];$('vidName').textContent=x.v[0];
+ tickUI();$('sheet').classList.add('on');$('sheet').scrollTop=0;$('stages').scrollLeft=0;dots();
+ document.body.style.overflow='hidden';
+}
+function close(){$('sheet').classList.remove('on');document.body.style.overflow='';cur=null;list()}
+function dots(){[...$('dots').children].forEach((d,i)=>d.classList.toggle('on',i===idx));$('prev').disabled=idx===0;$('next').disabled=cur&&idx===cur.s.length-1}
+function go(i){idx=Math.max(0,Math.min(cur.s.length-1,i));$('stages').children[idx].scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'});dots()}
+function tickUI(){const on=done.ids.includes(cur.id);$('tick').setAttribute('aria-pressed',on);$('tick').textContent=on?'✓ Done today':'Mark done today'}
+function route(){const h=location.hash.slice(1);const x=X.find(e=>e.id===h);if(x){tab=x.w;list();open(x)}else if(cur)close()}
+$('list').addEventListener('click',e=>{const c=e.target.closest('.card');if(c)location.hash=c.dataset.id});
+$('tA').onclick=()=>{tab='A';list()};$('tB').onclick=()=>{tab='B';list()};
+$('back').onclick=()=>{history.length>1&&location.hash?history.back():(location.hash='',close())};
+$('prev').onclick=()=>go(idx-1);$('next').onclick=()=>go(idx+1);
+$('stages').addEventListener('scroll',()=>{const s=$('stages');const i=Math.round(s.scrollLeft/(s.clientWidth+12));if(i!==idx){idx=i;dots()}},{passive:true});
+$('tick').onclick=()=>{const i=done.ids.indexOf(cur.id);i<0?done.ids.push(cur.id):done.ids.splice(i,1);save();tickUI()};
+document.addEventListener('keydown',e=>{if(!cur)return;if(e.key==='ArrowRight')go(idx+1);if(e.key==='ArrowLeft')go(idx-1);if(e.key==='Escape')$('back').click()});
+window.addEventListener('hashchange',route);
+list();route();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+</script>
+</body>
+</html>
